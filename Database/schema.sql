@@ -1,10 +1,4 @@
-/* ============================================================
-   QUẢN LÝ CƠ SỞ VẬT CHẤT TRƯỜNG HỌC - Script tạo cơ sở dữ liệu
-   SQL Server 2016 trở lên (bản Express dùng được).
-   CẢNH BÁO: chạy lại script sẽ XÓA và tạo lại toàn bộ dữ liệu.
-   Tài khoản mẫu: admin / admin123  (Admin)
-                  staff / staff123  (Staff)
-   ============================================================ */
+
 IF DB_ID(N'SchoolFacilities') IS NULL
     CREATE DATABASE SchoolFacilities COLLATE Vietnamese_CI_AS;
 GO
@@ -21,11 +15,10 @@ DROP TABLE IF EXISTS SchoolInfo;
 DROP TABLE IF EXISTS Users;
 GO
 
-/* ---------- Bảng ---------- */
 CREATE TABLE Users (
     UserId       INT IDENTITY(1,1) PRIMARY KEY,
     Username     NVARCHAR(50)  NOT NULL UNIQUE,
-    PasswordHash VARCHAR(64)   NOT NULL,              -- SHA-256 dạng HEX (chỉ để tham khảo)
+    PasswordHash VARCHAR(64)   NOT NULL,              
     FullName     NVARCHAR(100) NOT NULL,
     Role         NVARCHAR(20)  NOT NULL CHECK (Role IN (N'Admin', N'Staff')),
     IsActive     BIT           NOT NULL DEFAULT 1
@@ -98,7 +91,7 @@ CREATE TABLE EquipmentTransfers (
 );
 GO
 
-/* ---------- Dữ liệu mẫu ---------- */
+
 INSERT INTO Users (Username, PasswordHash, FullName, Role) VALUES
  (N'admin', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'admin123'), 2), N'Quản trị viên',    N'Admin'),
  (N'staff', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'staff123'), 2), N'Nguyễn Văn Bình', N'Staff');
