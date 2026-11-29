@@ -2,12 +2,7 @@ using System.ComponentModel;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Form và UserControl được thiết kế trong Visual Studio Designer theo kích thước 96 DPI.
-/// Gọi DpiScaler.Apply(this) ngay sau InitializeComponent() để nhân kích thước, lề và
-/// các dòng/cột cố định với hệ số DPI của màn hình (một lần duy nhất).
-/// Không có tác dụng khi đang ở chế độ thiết kế hoặc khi màn hình là 100%.
-/// </summary>
+
 public static class DpiScaler
 {
     public static void Apply(Control root)
@@ -31,10 +26,6 @@ public static class DpiScaler
         root.ResumeLayout(true);
     }
 
-    /// <summary>
-    /// Co giãn một control (và các control con) được thêm sau khi lớp cha đã co giãn.
-    /// Dùng trong trang kế thừa (ví dụ EquipmentControl) khi Designer của lớp con thêm nút vào thanh công cụ của lớp cha.
-    /// </summary>
     public static void ApplyControl(Control control)
     {
         if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
