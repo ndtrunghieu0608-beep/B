@@ -5,7 +5,6 @@ using static SchoolFacilities.Theme;
 
 namespace SchoolFacilities;
 
-/// <summary>Tiện ích vẽ chữ bằng TextRenderer (nét chữ sắc, hỗ trợ tiếng Việt tốt).</summary>
 static class Tx
 {
     const TextFormatFlags Base = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
@@ -23,7 +22,6 @@ static class Tx
         TextRenderer.DrawText(g, s, f, r, c, CenterWrap);
 }
 
-/// <summary>Lớp cơ sở cho control tự vẽ (chống nháy hình).</summary>
 [DesignerCategory("Code")]
 public abstract class PaintControl : Control
 {
@@ -41,7 +39,6 @@ public class BufferedPanel : Panel
     public BufferedPanel() { DoubleBuffered = true; }
 }
 
-/// <summary>Thẻ bo góc có bóng mềm. BackColor là màu của thẻ (mặc định trắng), OuterColor là màu nền phía sau thẻ.</summary>
 [DesignerCategory("Code")]
 public class CardPanel : Panel
 {
@@ -74,7 +71,6 @@ public class CardPanel : Panel
     }
 }
 
-/// <summary>Tiêu đề thẻ: chữ đậm bên trái và đường kẻ mảnh bên dưới. Có thể đặt control khác lên trên (ví dụ liên kết, ô chọn).</summary>
 [DesignerCategory("Code")]
 public class SectionHeader : Panel
 {
@@ -97,7 +93,6 @@ public class SectionHeader : Panel
         set { _title = value ?? ""; Invalidate(); }
     }
 
-    /// <summary>Vị trí đường kẻ tính từ mép trên (đơn vị 96 DPI, tự co giãn theo màn hình).</summary>
     [Category("Appearance"), DefaultValue(42)]
     public int LineY
     {
@@ -116,11 +111,6 @@ public class SectionHeader : Panel
     }
 }
 
-
-/// <summary>
-/// Logo tùy chọn của ứng dụng: nếu có tệp logo.png (hoặc logo.jpg / logo.jpeg) cạnh tệp chạy thì dùng ảnh đó,
-/// ngược lại ứng dụng vẽ biểu tượng tòa nhà mặc định.
-/// </summary>
 public static class AppLogo
 {
     static readonly string[] FileNames = { "logo.png", "logo.jpg", "logo.jpeg" };
@@ -141,7 +131,7 @@ public static class AppLogo
                     if (!File.Exists(path)) continue;
                     using var fs = File.OpenRead(path);
                     using var tmp = System.Drawing.Image.FromStream(fs);
-                    _image = new Bitmap(tmp); // sao chép để không giữ khóa tệp
+                    _image = new Bitmap(tmp);
                     break;
                 }
                 catch { }
@@ -150,7 +140,6 @@ public static class AppLogo
         }
     }
 
-    /// <summary>Vẽ ảnh lấp đầy vùng <paramref name="clip"/> (cắt giữa nếu tỉ lệ khác), nền trắng để ảnh trong suốt vẫn đẹp.</summary>
     public static void Draw(Graphics g, System.Drawing.Image img, GraphicsPath clip, RectangleF dest)
     {
         var oldClip = g.Clip;
@@ -182,7 +171,6 @@ public class IconCircle : PaintControl
     public Color Fill { get; set; } = Color.Empty;
     public Color IconColor { get; set; } = Primary;
 
-    /// <summary>Ảnh tùy chọn thay cho biểu tượng (ví dụ AppLogo.Image). Để null thì vẽ biểu tượng như cũ.</summary>
     [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public System.Drawing.Image? Image { get; set; }
 
@@ -220,7 +208,6 @@ public class IconCircle : PaintControl
     }
 }
 
-/// <summary>Ô truy cập nhanh (icon + tên chức năng) ở hàng giữa trang chủ.</summary>
 public class ShortcutTile : PaintControl
 {
     static readonly Font FCap = F(10.5f);
@@ -253,7 +240,6 @@ public class ShortcutTile : PaintControl
     }
 }
 
-/// <summary>Ô thống kê màu (xanh nhạt / cam nhạt) có số lớn và liên kết "Xem chi tiết".</summary>
 public class StatTile : PaintControl
 {
     static readonly Font FCap = F(10.5f);
@@ -295,7 +281,6 @@ public class StatTile : PaintControl
     }
 }
 
-/// <summary>Danh sách "Khóa: Giá trị" nhiều dòng (khối thông tin ở thẻ đầu trang).</summary>
 public class KeyValueList : PaintControl
 {
     static readonly Font FKey = F(10.5f);
@@ -346,19 +331,17 @@ public class DonutChart : PaintControl
         var visible = Data.Where(x => x.Value > 0).ToList();
         if (total <= 0 || visible.Count == 0)
         {
-            // Chưa có dữ liệu: chỉ vẽ vòng nền.
+
             using var bgPen = new Pen(Color.FromArgb(238, 241, 244), th);
             g.DrawEllipse(bgPen, ring);
         }
         else if (visible.Count == 1)
         {
-            // Một màu duy nhất: vẽ nguyên vòng tròn.
             using var pen = new Pen(visible[0].Color, th);
             g.DrawEllipse(pen, ring);
         }
         else
         {
-            // Không vẽ vòng nền (tránh lộ nền ở các đường nối). Mỗi cung kéo dài thêm một chút đè lên cung kế tiếp.
             float start = -90f;
             float used = 0f;
             for (int i = 0; i < visible.Count; i++)
@@ -373,7 +356,6 @@ public class DonutChart : PaintControl
                 used += sweep;
             }
 
-            // Vẽ lại cung đầu tiên để che phần cung cuối kéo dài và làm kín điểm nối ở đỉnh vòng.
             float firstSweep = (float)(visible[0].Value / total * 360.0);
             using (var pen = new Pen(visible[0].Color, th) { StartCap = LineCap.Flat, EndCap = LineCap.Flat })
                 g.DrawArc(pen, ring, -90f, firstSweep);
@@ -450,7 +432,6 @@ public class BarChart : PaintControl
     }
 }
 
-/// <summary>Liên kết trên thanh trên cùng: biểu tượng + chữ (+ huy hiệu số).</summary>
 public class NavLink : PaintControl
 {
     static readonly Font FText = F(10.5f);
@@ -502,7 +483,6 @@ public class NavLink : PaintControl
     }
 }
 
-/// <summary>Ảnh đại diện tròn + tên người dùng + mũi tên (mở menu tài khoản).</summary>
 public class UserChip : PaintControl
 {
     static readonly Font FName = F(11f);
@@ -557,7 +537,6 @@ public class UserChip : PaintControl
     }
 }
 
-/// <summary>Nút tròn chứa biểu tượng (nút lưới chức năng bên trái).</summary>
 public class IconButton : PaintControl
 {
     bool _hover;
@@ -583,7 +562,6 @@ public class IconButton : PaintControl
     }
 }
 
-/// <summary>Logo (khối vuông xanh + biểu tượng) kèm tên trường và tên hệ thống.</summary>
 public class LogoControl : PaintControl
 {
     static readonly Font FSchool = F(11.5f, FontStyle.Bold);
@@ -625,7 +603,6 @@ public class LogoControl : PaintControl
     }
 }
 
-/// <summary>Ô nhập liệu bo tròn (dùng cho tìm kiếm và đăng nhập).</summary>
 public class PillTextBox : Control
 {
     public readonly TextBox Input = new() { BorderStyle = BorderStyle.None, BackColor = Color.White, Font = F(10.5f) };
