@@ -4,7 +4,6 @@ namespace SchoolFacilities;
 
 public enum IconKind { Grid, Home, Search, Bell, Building, Room, Category, Device, Wrench, Chart, Users, Key }
 
-/// <summary>Bảng màu, font và hệ số co giãn theo DPI của toàn ứng dụng.</summary>
 public static class Theme
 {
     public static readonly Color Bg = Color.FromArgb(233, 238, 243);
@@ -25,7 +24,6 @@ public static class Theme
 
     static float? _scale;
 
-    /// <summary>Hệ số DPI (1.0 = 96 dpi). Dùng S() cho mọi kích thước tính bằng pixel.</summary>
     public static float Scale
     {
         get
@@ -60,7 +58,6 @@ public static class Gfx
         return p;
     }
 
-    /// <summary>Vẽ thẻ trắng bo góc có bóng mềm (giống các card của cổng thông tin).</summary>
     public static void DrawCard(Graphics g, Size size, Color fill, int radius, bool lift = false)
     {
         g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -79,7 +76,6 @@ public static class Gfx
         g.FillPath(br, path);
     }
 
-    /// <summary>Vẽ biểu tượng nét mảnh bằng GDI+ (không cần file ảnh hay font biểu tượng).</summary>
     public static void DrawIcon(Graphics g, IconKind kind, RectangleF b, Color color, float stroke = 0)
     {
         var oldMode = g.SmoothingMode;
