@@ -6,7 +6,6 @@ using Microsoft.Win32;
 
 namespace SchoolFacilities;
 
-/// <summary>Truy cập SQL Server (ADO.NET, truy vấn có tham số).</summary>
 public static class Db
 {
     const string DbName = "SchoolFacilities";
@@ -14,14 +13,11 @@ public static class Db
 
     public static string ConnectionString => _cs ??= FindConnectionString();
 
-    // ---------- Tìm chuỗi kết nối ----------
-    // Thứ tự: (1) lần chạy trước đã lưu  (2) connection.txt do người dùng tự điền  (3) tự dò các SQL Server trên máy.
-    // Server nào có sẵn database SchoolFacilities (nơi người dùng vừa chạy schema.sql) sẽ được chọn.
+
     static string FindConnectionString()
     {
         var cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SchoolFacilities", "server.txt");
 
-        // 1. Kết nối đã lưu
         try
         {
             if (File.Exists(cache))
@@ -32,7 +28,6 @@ public static class Db
         }
         catch { }
 
-        // 2. connection.txt (dòng đầu không bắt đầu bằng #)
         var fromFile = ReadConnectionFile();
         if (fromFile != null)
         {
@@ -40,7 +35,6 @@ public static class Db
             if (CanConnect(cs)) return Save(cache, cs);
         }
 
-        // 3. Tự dò
         var found = AutoDetect();
         if (found != null) return Save(cache, found);
 
@@ -94,7 +88,6 @@ public static class Db
     {
         var servers = new List<string>();
 
-        // Mọi instance SQL Server đã cài trên máy (đọc từ registry) - kể cả tên instance lạ.
         try
         {
             using var hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
@@ -104,12 +97,10 @@ public static class Db
         }
         catch { }
 
-        // Các địa chỉ phổ biến khác.
         servers.AddRange(new[] { @".\SQLEXPRESS", @"(localdb)\MSSQLLocalDB", "(local)", "localhost" });
 
         var list = servers.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
-        // Thử song song cho nhanh; giữ đúng thứ tự ưu tiên khi chọn kết quả.
         var tasks = list.Select(s => Task.Run<string?>(() =>
         {
             var cs = $"Server={s};Database={DbName};Integrated Security=True;TrustServerCertificate=True;Connect Timeout=3;";
@@ -120,7 +111,6 @@ public static class Db
         return tasks.Select(t => t.Result).FirstOrDefault(r => r != null);
     }
 
-    // ---------- Truy vấn ----------
     static SqlCommand Build(SqlConnection cn, string sql, (string Name, object? Value)[] p)
     {
         var cmd = new SqlCommand(sql, cn);
@@ -168,7 +158,6 @@ public static class Session
 
 public static class Security
 {
-    // Chỉ để tham khảo: dự án thật nên dùng băm có muối (PBKDF2 / bcrypt / Argon2).
     public static string Hash(string s) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
 }
 
@@ -196,7 +185,7 @@ public static class SchoolInfo
         }
         catch
         {
-            // Bảng chưa có hoặc chưa kết nối được: dùng giá trị rỗng.
+
         }
         return d;
     }
