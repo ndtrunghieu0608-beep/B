@@ -3,34 +3,22 @@ using System.Globalization;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Lớp cơ sở cho các hộp thoại nhập liệu (BuildingForm, RoomForm, EquipmentForm...).
-/// Lớp này không có control nào: mỗi form con được thiết kế bằng Form Designer, rồi chỉ cần viết
-/// <see cref="LoadValues"/> (điền dữ liệu vào các ô) và <see cref="Collect"/> (đọc các ô vào từ điển giá trị,
-/// khóa là tên cột trong cơ sở dữ liệu).
-/// </summary>
 public class RecordForm : Form
 {
-    /// <summary>Giá trị người dùng đã nhập (có sau khi bấm Lưu thành công). Khóa là tên cột.</summary>
     public Dictionary<string, object?> Values { get; } = new();
 
-    /// <summary>Kiểm tra bổ sung trước khi đóng hộp thoại; trả về thông báo lỗi hoặc null nếu hợp lệ.</summary>
     public Func<Dictionary<string, object?>, string?>? Verify { get; set; }
 
-    /// <summary>Điền dữ liệu có sẵn vào các ô nhập. <paramref name="existing"/> là null khi thêm mới.</summary>
     public virtual void LoadValues(DataRow? existing) { }
 
-    /// <summary>Đọc các ô nhập vào <paramref name="values"/>. Trả về false nếu dữ liệu chưa hợp lệ (đã báo lỗi).</summary>
     protected virtual bool Collect(Dictionary<string, object?> values) => true;
 
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        // Tiêu đề trong form (nhãn lblHeading) luôn bằng tiêu đề cửa sổ, để nơi gọi chỉ cần đặt Text.
         if (Controls.Find("lblHeading", true).FirstOrDefault() is Label heading) heading.Text = Text;
     }
 
-    /// <summary>Gọi từ nút Lưu của form con.</summary>
     protected void Submit()
     {
         Values.Clear();
@@ -45,14 +33,12 @@ public class RecordForm : Form
         DialogResult = DialogResult.OK;
     }
 
-    // ---------- Đọc dữ liệu có sẵn ----------
 
     protected static object? Cur(DataRow? row, string column) =>
         row != null && row.Table.Columns.Contains(column) && row[column] != DBNull.Value ? row[column] : null;
 
     protected static string Str(DataRow? row, string column) => Cur(row, column)?.ToString() ?? "";
 
-    // ---------- Đọc các ô nhập ----------
 
     protected bool Fail(string message, Control c)
     {
@@ -106,9 +92,6 @@ public class RecordForm : Form
         return true;
     }
 
-    // ---------- Ô chọn (ComboBox) ----------
-
-    /// <summary>Nạp ô chọn từ câu truy vấn trả về hai cột Id và Name.</summary>
     protected static void FillCombo(ComboBox box, string sql, bool allowEmpty, object? current = null)
     {
         var dt = Db.Query(sql);
@@ -126,7 +109,6 @@ public class RecordForm : Form
         else if (box.Items.Count > 0) box.SelectedIndex = 0;
     }
 
-    /// <summary>Nạp ô chọn từ danh sách cố định.</summary>
     protected static void FillCombo(ComboBox box, string[] items, object? current = null)
     {
         box.DataSource = null;
@@ -143,7 +125,6 @@ public class RecordForm : Form
         return box.SelectedItem;
     }
 
-    // ---------- Ô ngày ----------
 
     protected static void SetDate(DateTimePicker picker, object? current)
     {
