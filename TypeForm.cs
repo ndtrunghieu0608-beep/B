@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa loại thiết bị. Giao diện: TypeForm.Designer.cs.</summary>
 public partial class TypeForm : RecordForm
 {
     public TypeForm()
