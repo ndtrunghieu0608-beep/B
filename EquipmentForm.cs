@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa thiết bị. Giao diện: EquipmentForm.Designer.cs.</summary>
 public partial class EquipmentForm : RecordForm
 {
     public EquipmentForm()
