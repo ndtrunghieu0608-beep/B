@@ -4,11 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Trang quản lý dùng chung: lưới dữ liệu + tìm kiếm + Thêm / Sửa / Xóa.
-/// Giao diện nằm ở CrudControl.Designer.cs; các trang cụ thể (Pages.cs) chỉ truyền tên bảng, câu truy vấn và form nhập liệu (RecordForm).
-/// Cột đầu tiên của ListSql phải đặt bí danh là Id (khóa chính, được ẩn đi).
-/// </summary>
+
 public partial class CrudControl : UserControl
 {
     string _entityName = "";
@@ -18,7 +14,6 @@ public partial class CrudControl : UserControl
     Func<RecordForm>? _createForm;
     DataTable? _data;
 
-    /// <summary>Hàm khởi tạo không tham số dành cho Designer.</summary>
     public CrudControl()
     {
         InitializeComponent();
@@ -45,15 +40,11 @@ public partial class CrudControl : UserControl
         if (!DesignMode) LoadData();
     }
 
-    // ---------- Móc mở rộng cho lớp con ----------
     protected virtual string? ValidateValues(Dictionary<string, object?> v, bool isNew) => null;
     protected virtual Dictionary<string, object?> Transform(Dictionary<string, object?> v, bool isNew) => v;
     protected virtual void AfterSave(int? id, DataRow? oldRow, Dictionary<string, object?> v, bool isNew) { }
     protected virtual string? CanDelete(int id) => null;
 
-    // ---------- Giao diện ----------
-
-    /// <summary>Thêm một nút chức năng riêng của trang (ví dụ "Điều chuyển phòng") vào thanh công cụ.</summary>
     public Button AddButton(string text, EventHandler onClick, Color? back = null)
     {
         var b = UiHelper.MakeButton(text, back ?? Color.FromArgb(100, 116, 139));
@@ -96,7 +87,6 @@ public partial class CrudControl : UserControl
         return id;
     }
 
-    // ---------- Dữ liệu ----------
     public void LoadData()
     {
         if (string.IsNullOrEmpty(_listSql)) return;
@@ -142,7 +132,6 @@ public partial class CrudControl : UserControl
         catch (DataException) { _data.DefaultView.RowFilter = ""; }
     }
 
-    // ---------- Thêm / Sửa / Xóa ----------
     void AddItem()
     {
         if (_createForm == null) return;
