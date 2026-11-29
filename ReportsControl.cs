@@ -4,7 +4,6 @@ using System.Text;
 
 namespace SchoolFacilities;
 
-/// <summary>Báo cáo thống kê, có xuất file CSV (mở được bằng Excel). Giao diện: ReportsControl.Designer.cs.</summary>
 public partial class ReportsControl : UserControl
 {
     static readonly (string Name, string Sql)[] Reports =
