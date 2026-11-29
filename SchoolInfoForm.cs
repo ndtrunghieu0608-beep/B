@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Cập nhật thông tin trường (chỉ Admin). Giao diện: SchoolInfoForm.Designer.cs.</summary>
 public partial class SchoolInfoForm : RecordForm
 {
     public SchoolInfoForm()
