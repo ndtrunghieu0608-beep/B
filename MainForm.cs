@@ -4,10 +4,6 @@ using System.Text;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Khung chính. Giao diện (thanh trên, menu) nằm ở MainForm.Designer.cs.
-/// Tại đây chỉ có điều hướng giữa các trang và các hộp thoại tài khoản.
-/// </summary>
 public partial class MainForm : Form, INavigator
 {
     public bool LoggedOut { get; private set; }
@@ -29,7 +25,6 @@ public partial class MainForm : Form, INavigator
         ShowHome();
     }
 
-    // ================= Sự kiện của giao diện =================
 
     void btnMenu_Click(object? sender, EventArgs e) => ctxModules.Show(btnMenu, new Point(0, btnMenu.Height));
 
@@ -41,7 +36,6 @@ public partial class MainForm : Form, INavigator
 
     void txtSearch_EnterPressed(object? sender, EventArgs e) => RunSearch(txtSearch.Text);
 
-    /// <summary>Mọi mục menu chức năng dùng chung một hàm; khóa trang nằm ở thuộc tính Tag.</summary>
     void mnuModule_Click(object? sender, EventArgs e)
     {
         if (sender is not ToolStripItem { Tag: string key }) return;
@@ -49,7 +43,6 @@ public partial class MainForm : Form, INavigator
         else Open(key);
     }
 
-    // Mục menu này trước đây là "Đổi mật khẩu"; giờ mở form "Thông tin tài khoản".
     void mnuChangePassword_Click(object? sender, EventArgs e) => EditProfile();
 
     void mnuSchoolInfo_Click(object? sender, EventArgs e) => EditSchoolInfo();
@@ -60,7 +53,6 @@ public partial class MainForm : Form, INavigator
         Close();
     }
 
-    // ================= Điều hướng =================
 
     public void Open(string key, string? search = null)
     {
@@ -80,7 +72,7 @@ public partial class MainForm : Form, INavigator
         foreach (var old in pnlBody.Controls.Cast<Control>().ToList())
         {
             pnlBody.Controls.Remove(old);
-            // Giải phóng sau khi sự kiện Click hiện tại kết thúc (control cũ có thể là nơi phát sinh click).
+
             BeginInvoke(new Action(old.Dispose));
         }
         page.Dock = DockStyle.Fill;
@@ -102,7 +94,7 @@ public partial class MainForm : Form, INavigator
         }
     }
 
-    /// <summary>Gõ tên chức năng để mở trang đó; nếu không khớp thì tìm trong danh sách thiết bị.</summary>
+
     void RunSearch(string text)
     {
         text = text.Trim();
@@ -129,9 +121,6 @@ public partial class MainForm : Form, INavigator
         return sb.ToString().ToLowerInvariant();
     }
 
-    // ================= Tài khoản / thông tin trường =================
-
-    /// <summary>Xem/sửa thông tin tài khoản đang đăng nhập: họ tên và (tùy chọn) mật khẩu.</summary>
     public void EditProfile()
     {
         DataTable account;
@@ -151,7 +140,7 @@ public partial class MainForm : Form, INavigator
         dlg.Verify = v =>
         {
             var newPassword = (string)v["New"]!;
-            if (newPassword.Length == 0) return null; // không đổi mật khẩu
+            if (newPassword.Length == 0) return null;
 
             var current = Convert.ToString(Db.Scalar("SELECT PasswordHash FROM Users WHERE UserId = @u", ("@u", Session.UserId)));
             if (!string.Equals(current, Security.Hash((string)v["Old"]!), StringComparison.OrdinalIgnoreCase))
@@ -176,7 +165,6 @@ public partial class MainForm : Form, INavigator
                 Db.Exec("UPDATE Users SET FullName = @n WHERE UserId = @u",
                         ("@n", fullName), ("@u", Session.UserId));
 
-            // Cập nhật ngay trên giao diện, không cần đăng nhập lại.
             Session.FullName = fullName;
             userChip.FullName = fullName;
             flowRight.PerformLayout();
