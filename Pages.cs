@@ -18,7 +18,6 @@ internal static class Lists
     public static readonly string[] MaintenanceStatus = { "Chờ xử lý", "Đang xử lý", "Hoàn thành" };
 }
 
-/// <summary>Các module (trang chức năng) của ứng dụng, dùng cho menu và các ô truy cập nhanh.</summary>
 public static class AppModules
 {
     public static readonly List<AppModule> All = new()
@@ -33,10 +32,6 @@ public static class AppModules
     };
 }
 
-/// <summary>
-/// Các trang quản lý đơn giản: chỉ cần tên bảng, câu truy vấn danh sách và form nhập liệu (đã thiết kế trong Designer).
-/// Muốn thêm trang mới: tạo form nhập liệu kế thừa RecordForm, rồi khai báo thêm một hàm ở đây.
-/// </summary>
 public static class Pages
 {
     public static CrudControl Buildings() => new(
@@ -65,7 +60,6 @@ public static class Pages
         Session.IsAdmin);
 }
 
-/// <summary>Quản lý người dùng (chỉ Admin). Mật khẩu được băm trước khi lưu.</summary>
 public class UsersControl : CrudControl
 {
     const string ListSqlText =
