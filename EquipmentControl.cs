@@ -2,10 +2,7 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Quản lý thiết bị: kế thừa CrudControl, thêm nút "Điều chuyển phòng" và "Báo hỏng".
-/// Hai nút được đặt trong EquipmentControl.Designer.cs (thêm vào thanh công cụ của lớp cha).
-/// </summary>
+
 public partial class EquipmentControl : CrudControl
 {
     const string ListSqlText =
@@ -26,7 +23,6 @@ public partial class EquipmentControl : CrudControl
         DpiScaler.ApplyControl(btnBroken);
     }
 
-    // Ghi lịch sử điều chuyển khi đổi phòng bằng hộp thoại Sửa.
     protected override void AfterSave(int? id, DataRow? oldRow, Dictionary<string, object?> v, bool isNew)
     {
         if (isNew || id == null || oldRow == null) return;
