@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Hoàn thành một yêu cầu bảo trì. Giao diện: CompleteForm.Designer.cs.</summary>
 public partial class CompleteForm : RecordForm
 {
     public CompleteForm()
