@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa phòng. Giao diện: RoomForm.Designer.cs.</summary>
 public partial class RoomForm : RecordForm
 {
     public RoomForm()
