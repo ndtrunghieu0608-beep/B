@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Điều chuyển thiết bị sang phòng khác. Giao diện: TransferForm.Designer.cs.</summary>
 public partial class TransferForm : RecordForm
 {
     public TransferForm()
