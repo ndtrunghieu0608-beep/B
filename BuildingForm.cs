@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa tòa nhà. Giao diện: BuildingForm.Designer.cs.</summary>
 public partial class BuildingForm : RecordForm
 {
     public BuildingForm()
