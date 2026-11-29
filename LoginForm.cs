@@ -1,13 +1,12 @@
 namespace SchoolFacilities;
 
-/// <summary>Giao diện: LoginForm.Designer.cs (mở bằng Form Designer). Tại đây chỉ xử lý đăng nhập.</summary>
 public partial class LoginForm : Form
 {
     public LoginForm()
     {
         InitializeComponent();
         DpiScaler.Apply(this);
-        icLogo.Image = AppLogo.Image; // logo.png cạnh tệp chạy (nếu có)
+        icLogo.Image = AppLogo.Image;
     }
 
     void LoginForm_Shown(object? sender, EventArgs e) => txtUser.Input.Focus();
