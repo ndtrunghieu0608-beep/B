@@ -3,29 +3,23 @@ using static SchoolFacilities.Theme;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Trang chủ kiểu cổng thông tin. Bố cục (thẻ, ô thống kê, lối tắt, biểu đồ) nằm ở DashboardControl.Designer.cs;
-/// tại đây chỉ nạp dữ liệu và xử lý nhấp chuột.
-/// </summary>
 public partial class DashboardControl : UserControl
 {
     readonly INavigator? _nav;
     bool _loading;
 
-    /// <summary>Hàm khởi tạo không tham số dành cho Designer.</summary>
     public DashboardControl()
     {
         InitializeComponent();
         DpiScaler.Apply(this);
         UiHelper.StyleGrid(dgvRecent);
-        icAvatar.Image = AppLogo.Image; // logo.png cạnh tệp chạy (nếu có)
+        icAvatar.Image = AppLogo.Image;
     }
 
     public DashboardControl(INavigator nav) : this()
     {
         _nav = nav;
 
-        // Quản trị viên: ô cuối là "Người dùng"; nhân viên: ô cuối là "Tài khoản" (thông tin cá nhân + đổi mật khẩu).
         if (!Session.IsAdmin)
         {
             tileLast.Kind = IconKind.Users;
@@ -40,8 +34,6 @@ public partial class DashboardControl : UserControl
         base.OnLoad(e);
         if (!DesignMode && _nav != null) Reload();
     }
-
-    // ================= Sự kiện nhấp chuột =================
 
     void tile_Click(object? sender, EventArgs e)
     {
@@ -70,7 +62,6 @@ public partial class DashboardControl : UserControl
         if (!_loading) LoadBars();
     }
 
-    // ================= Nạp dữ liệu =================
 
     void Reload()
     {
@@ -185,7 +176,6 @@ public partial class DashboardControl : UserControl
         bars.Invalidate();
     }
 
-    /// <summary>Danh sách yêu cầu bảo trì gần đây (lưới dữ liệu đặt sẵn trong Designer, ba cột Code/Title/Status).</summary>
     void LoadList()
     {
         var dt = Db.Query(@"SELECT TOP 5 e.AssetCode AS Code, e.Name AS Title, m.Status AS Status
