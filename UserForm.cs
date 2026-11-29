@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa người dùng. Giao diện: UserForm.Designer.cs. Để trống mật khẩu khi sửa nghĩa là giữ mật khẩu cũ.</summary>
 public partial class UserForm : RecordForm
 {
     public UserForm()
