@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Thêm/sửa yêu cầu bảo trì. Giao diện: MaintenanceForm.Designer.cs.</summary>
 public partial class MaintenanceForm : RecordForm
 {
     public MaintenanceForm()
