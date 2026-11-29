@@ -2,7 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>Báo hỏng thiết bị. Giao diện: BrokenForm.Designer.cs.</summary>
 public partial class BrokenForm : RecordForm
 {
     public BrokenForm()
