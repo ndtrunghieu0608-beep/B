@@ -2,10 +2,6 @@ using System.Data;
 
 namespace SchoolFacilities;
 
-/// <summary>
-/// Quản lý bảo trì: kế thừa CrudControl, thêm nút "Đánh dấu hoàn thành" (MaintenanceControl.Designer.cs)
-/// và đồng bộ tình trạng thiết bị theo trạng thái yêu cầu.
-/// </summary>
 public partial class MaintenanceControl : CrudControl
 {
     const string ListSqlText =
